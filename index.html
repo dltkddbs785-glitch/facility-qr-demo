@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>설비 점검 관리</title>
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div id="app" class="app">
+  <div class="top">
+    <header class="appbar">
+      <div class="appbar-text">
+        <h1 class="appbar-title" id="appTitle">설비 점검 관리</h1>
+        <p class="appbar-sub" id="appSub"></p>
+      </div>
+      <span class="mode-chip" id="modeChip">데모 저장</span>
+    </header>
+    <nav class="tabs" id="tabNav" aria-label="화면 전환"></nav>
+  </div>
+  <main id="main" class="main">
+    <div class="loading">불러오는 중…</div>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js?v=1"></script>
+<script src="js/equipments.js?v=1"></script>
+<script src="js/storage.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
