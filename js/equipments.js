@@ -15,7 +15,7 @@ window.FACILITY_EQUIPMENTS = [
       { key: 'appearance', label: '외관·누유 상태', type: 'check', hint: '누유·부식·손상 여부 확인' },
       {
         key: 'temp', label: '권선/외함 온도', type: 'number', unit: '℃', step: '0.1',
-        placeholder: '예: 48.5', criterion: '정상 기준 80℃ 이하', normalRange: { min: 0, max: 80 },
+        placeholder: '예: 48.5', criterion: '정상 기준 80℃ 이하', normalRange: { max: 80 },
         hint: '초과 시 이상 판정',
       },
       { key: 'noise', label: '이상음·진동 여부', type: 'check', hint: '웅웅거리는 소리·떨림 확인' },
@@ -100,7 +100,7 @@ window.FACILITY_EQUIPMENTS = [
         abnormal.push({
           key: item.key,
           label: item.label,
-          text: itemValueText(item, v) + (range ? ` (기준 ${range})` : ''),
+          text: itemValueText(item, v) + (range ? ` · 기준 ${range}` : ''),
         });
       }
     }

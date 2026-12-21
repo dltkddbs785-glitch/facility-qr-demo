@@ -108,7 +108,8 @@
   function renderChrome(activeKey, title, sub) {
     els.title.textContent = title;
     els.sub.textContent = sub || '';
-    document.title = (title ? title + ' · ' : '') + (CFG.SITE_TITLE || '설비 점검 관리');
+    const siteTitle = CFG.SITE_TITLE || '설비 점검 관리';
+    document.title = (title && title !== siteTitle ? title + ' · ' : '') + siteTitle;
     els.modeChip.textContent = IS_SERVER ? '서버 저장' : '데모 저장';
     els.modeChip.classList.toggle('server', IS_SERVER);
     els.modeChip.title = IS_SERVER
