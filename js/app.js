@@ -202,7 +202,7 @@
   }
 
   function renderDashboard() {
-    renderChrome('dashboard', SITE_TITLE);
+    renderChrome('dashboard', '');
     const counts = categoryCountsEquip();
     const visible = dashCategory === '전체' ? EQUIPMENTS : EQUIPMENTS.filter(e => equipmentCategory(e) === dashCategory);
 
@@ -367,6 +367,10 @@
 
   function renderHistory() {
     renderChrome('history', '전체 점검 이력');
+    if (historyFilter.category !== '전체') {
+      const sel = equipmentById(historyFilter.equipmentId);
+      if (sel && equipmentCategory(sel) !== historyFilter.category) historyFilter.equipmentId = 'all';
+    }
     const counts = { '전체': records.length };
     CATEGORIES.forEach(c => { counts[c] = 0; });
     records.forEach(r => {
@@ -375,7 +379,10 @@
     });
 
     const list = filteredHistory();
-    const equipOptions = EQUIPMENTS.map(e =>
+    const categoryEquipments = historyFilter.category === '전체'
+      ? EQUIPMENTS
+      : EQUIPMENTS.filter(e => equipmentCategory(e) === historyFilter.category);
+    const equipOptions = categoryEquipments.map(e =>
       `<option value="${escapeHtml(e.id)}"${historyFilter.equipmentId === e.id ? ' selected' : ''}>${escapeHtml(e.id)} · ${escapeHtml(e.name)}</option>`
     ).join('');
 
