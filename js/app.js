@@ -514,6 +514,7 @@
   function renderQr() {
     renderChrome('qr', 'QR코드');
     const base = siteBaseUrl();
+    const urlHtml = u => escapeHtml(u).replace(/\?/, '<wbr>?');
 
     const cards = EQUIPMENTS.map(eq => {
       const url = equipUrl(eq.id);
@@ -523,7 +524,7 @@
           <div class="qr-info">
             <div class="qr-name">${escapeHtml(eq.name)} <span class="qr-code-label">${escapeHtml(eq.id)}</span></div>
             <div class="qr-meta">${escapeHtml(eq.category)} · ${escapeHtml(eq.type)} · ${escapeHtml(eq.location)}</div>
-            <div class="qr-url">${escapeHtml(url)}</div>
+            <div class="qr-url">${urlHtml(url)}</div>
             <div class="qr-actions">
               <a class="btn btn-primary btn-sm" href="?id=${encodeURIComponent(eq.id)}">점검 화면</a>
               <button type="button" class="btn btn-outline btn-sm js-copy" data-url="${escapeHtml(url)}">링크 복사</button>
@@ -540,7 +541,7 @@
         <div class="qr-info">
           <div class="qr-name">전체 설비 목록 <span class="qr-code-label">DASHBOARD</span></div>
           <div class="qr-meta">설비 점검 · 설비 목록 화면</div>
-          <div class="qr-url">${escapeHtml(dashboardUrl)}</div>
+          <div class="qr-url">${urlHtml(dashboardUrl)}</div>
           <div class="qr-actions">
             <a class="btn btn-primary btn-sm" href="?mode=dashboard">설비 목록</a>
             <button type="button" class="btn btn-outline btn-sm js-copy" data-url="${escapeHtml(dashboardUrl)}">링크 복사</button>
