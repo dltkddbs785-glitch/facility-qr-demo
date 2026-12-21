@@ -14,6 +14,7 @@
   'use strict';
 
   const CFG = window.FACILITY_CONFIG || {};
+  const VALID_RESULTS = ['normal', 'replace', 'repair', 'caution'];
 
   // localStorage 접근이 막힌 환경(사생활 보호 모드 등)에서는 메모리로 대체
   const memoryFallback = {};
@@ -22,7 +23,15 @@
       try { return window.localStorage.getItem(key); } catch (e) { return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null; }
     },
     set(key, value) {
-      try { window.localStorage.setItem(key, value); } catch (e) { memoryFallback[key] = value; }
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // 저장 용량 초과는 조용히 넘기지 않고 알려 준다 (사진 첨부 등)
+        if (e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014)) {
+          throw new Error('브라우저 저장 공간이 부족합니다. 사진을 줄이거나 지우고 다시 시도해 주세요.');
+        }
+        memoryFallback[key] = value;
+      }
     },
     remove(key) {
       try { window.localStorage.removeItem(key); } catch (e) { delete memoryFallback[key]; }
@@ -38,16 +47,40 @@
     }
   }
 
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function localDateStr(d) {
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+
+  function normalizeResult(r) {
+    if (VALID_RESULTS.indexOf(r) !== -1) return r;
+    if (r === 'abnormal') return 'caution'; // 구버전 '이상' 기록 호환
+    return 'normal';
+  }
+
+  function normalizeRecord(r) {
+    if (!r || !r.equipmentId || !r.inspectedAt) return null;
+    const d = new Date(r.inspectedAt);
+    const inspectedDate = /^\d{4}-\d{2}-\d{2}$/.test(String(r.inspectedDate || ''))
+      ? r.inspectedDate
+      : (isNaN(d.getTime()) ? '' : localDateStr(d));
+    const photos = Array.isArray(r.photos) ? r.photos.filter(Boolean).slice(0, 3) : [];
+    return {
+      ...r,
+      inspectedDate,
+      inspector: r.inspector || '',
+      gubun: typeof r.gubun === 'string' ? r.gubun : '',
+      content: typeof r.content === 'string' ? r.content : '',
+      notes: typeof r.notes === 'string' ? r.notes : '',
+      result: normalizeResult(r.result),
+      metrics: r.metrics && typeof r.metrics === 'object' ? r.metrics : {},
+      photos,
+    };
+  }
+
   function normalizeRecords(list) {
     if (!Array.isArray(list)) return [];
-    return list.filter(r => r && r.equipmentId && r.inspectedAt).map(r => ({
-      ...r,
-      items: r.items && typeof r.items === 'object' ? r.items : {},
-      abnormalItems: Array.isArray(r.abnormalItems) ? r.abnormalItems : [],
-      result: r.result === 'abnormal' ? 'abnormal' : 'normal',
-      inspector: r.inspector || '',
-      notes: r.notes || '',
-    }));
+    return list.map(normalizeRecord).filter(Boolean);
   }
 
   /* ------------------------------------------------------------------ */
@@ -55,8 +88,8 @@
   /* ------------------------------------------------------------------ */
   class LocalStorageStore {
     constructor() {
-      this.key = CFG.STORAGE_KEY || 'facility-qr-demo:records:v1';
-      this.seedKey = CFG.SEED_KEY || 'facility-qr-demo:seeded:v1';
+      this.key = CFG.STORAGE_KEY || 'facility-qr-demo:records:v2';
+      this.seedKey = CFG.SEED_KEY || 'facility-qr-demo:seeded:v2';
       this.mode = 'local';
     }
 
@@ -136,4 +169,5 @@
     return apiUrl ? new AppsScriptStore(apiUrl) : new LocalStorageStore();
   };
   window.safeFacilityStorage = safeStorage;
+  window.normalizeFacilityRecord = normalizeRecord;
 })();

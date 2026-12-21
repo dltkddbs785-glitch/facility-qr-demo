@@ -46,6 +46,20 @@ TARGETS = [
         'action': '스캔하여 점검 입력',
     },
     {
+        'file': 'qr_FAN-01.png',
+        'url': BASE_URL + '?id=FAN-01',
+        'title': '배기팬 1호기',
+        'sub': 'FAN-01 · 옥상 기계실',
+        'action': '스캔하여 점검 입력',
+    },
+    {
+        'file': 'qr_SW-01.png',
+        'url': BASE_URL + '?id=SW-01',
+        'title': '수배전반 1호기',
+        'sub': 'SW-01 · 지하 1층 전기실',
+        'action': '스캔하여 점검 입력',
+    },
+    {
         'file': 'qr_dashboard.png',
         'url': BASE_URL + '?mode=dashboard',
         'title': '전체 설비 현황',

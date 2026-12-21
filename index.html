@@ -3,34 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#00b6c2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
-<title>설비 점검 관리</title>
-<link rel="stylesheet" href="css/style.css?v=2">
+<title>설비 점검</title>
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
-<div id="app" class="app">
-  <div class="top">
-    <header class="appbar">
-      <div class="appbar-text">
-        <h1 class="appbar-title" id="appTitle">설비 점검 관리</h1>
-        <p class="appbar-sub" id="appSub"></p>
-      </div>
-      <span class="mode-chip" id="modeChip">데모 저장</span>
-    </header>
-    <nav class="tabs" id="tabNav" aria-label="화면 전환"></nav>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="?mode=dashboard" aria-label="설비 점검 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="m9 14 2 2 4-4"/></svg>
+      </span>
+      <span class="brand-name">설비 점검</span>
+    </a>
+    <nav class="topnav" id="topNav" aria-label="주 메뉴">
+      <a class="nav-link" data-nav="dashboard" href="?mode=dashboard">설비 목록</a>
+      <a class="nav-link" data-nav="history" href="?mode=history">점검 이력</a>
+      <a class="nav-link" data-nav="qr" href="?mode=qr">QR코드</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="mode-chip" id="modeChip"><span class="dot" aria-hidden="true"></span>데모 모드</span>
+    </div>
   </div>
-  <main id="main" class="main">
-    <div class="loading">불러오는 중…</div>
-  </main>
+</header>
+
+<main id="main" class="main">
+  <div class="loading">불러오는 중…</div>
+</main>
+
+<div id="photoModal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="점검 사진">
+    <button type="button" class="modal-close" id="photoModalClose" aria-label="닫기">×</button>
+    <div class="modal-body" id="photoModalBody"></div>
+  </div>
 </div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=2"></script>
-<script src="js/equipments.js?v=2"></script>
-<script src="js/storage.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/equipments.js?v=3"></script>
+<script src="js/storage.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>

@@ -7,13 +7,14 @@
  *              (샘플 서버 스크립트: apps-script/Code.gs)
  */
 window.FACILITY_CONFIG = {
-  SITE_TITLE: '설비 점검 관리',
+  SITE_TITLE: '설비 점검',
+  SITE_VERSION: '2026.12.21',
 
   // 예: 'https://script.google.com/macros/s/AKfycbxxxxxxxx/exec'
   API_URL: '',
 
   // localStorage 키 (데모 모드)
-  STORAGE_KEY: 'facility-qr-demo:records:v1',
-  SEED_KEY: 'facility-qr-demo:seeded:v1',
+  STORAGE_KEY: 'facility-qr-demo:records:v2',
+  SEED_KEY: 'facility-qr-demo:seeded:v2',
   INSPECTOR_KEY: 'facility-qr-demo:lastInspector',
 };
